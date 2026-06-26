@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ashok M · Automation Engineer & Mentor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f0f4fa;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    :root {
+      --bg-body: #eef2f8;
+      --bg-container: #ffffff;
+      --border-container: rgba(0, 0, 0, 0.04);
+      --text-primary: #0a1a2b;
+      --text-secondary: #1e3750;
+      --text-muted: #4d6a8a;
+      --text-light: #6a85a5;
+      --bg-card: #f7faff;
+      --bg-card-hover: #edf3fa;
+      --bg-soft: #f2f7fe;
+      --bg-tag: #f0f5fd;
+      --border-tag: #dfe8f2;
+      --border-section: #e6edf6;
+      --shadow: 0 30px 60px -20px rgba(10, 30, 50, 0.20);
+      --accent: #2563eb;
+      --accent-light: #e0ebff;
+      --badge-bg: #e0ebff;
+      --badge-text: #1a4f9e;
+      --philosophy-bg: #f2f8ff;
+      --philosophy-border: #d6e5f5;
+      --toggle-bg: #dce5ef;
+      --toggle-dot: #ffffff;
+      --icon-color: #2563eb;
+      --btn-primary: #1a3a6b;
+      --btn-primary-hover: #0f2b55;
+      --btn-outline-border: #1a3a6b;
+      --btn-outline-text: #1a3a6b;
+      --footer-border: #e9eff6;
+      --gradient-start: #0b2b4a;
+      --gradient-end: #1a4a70;
+      --quote-bg: #f2f8ff;
+      --pill-bg: #e0ebff;
+      --project-bg: #fafdff;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0d1424;
+      --bg-container: #131d32;
+      --border-container: rgba(255, 255, 255, 0.05);
+      --text-primary: #e5ecf5;
+      --text-secondary: #c5d5ed;
+      --text-muted: #7e99c0;
+      --text-light: #4a6080;
+      --bg-card: rgba(255, 255, 255, 0.02);
+      --bg-card-hover: rgba(255, 255, 255, 0.05);
+      --bg-soft: rgba(255, 255, 255, 0.02);
+      --bg-tag: rgba(255, 255, 255, 0.04);
+      --border-tag: rgba(255, 255, 255, 0.06);
+      --border-section: rgba(255, 255, 255, 0.05);
+      --shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+      --accent: #5b9aff;
+      --accent-light: rgba(59, 130, 246, 0.15);
+      --badge-bg: rgba(59, 130, 246, 0.15);
+      --badge-text: #8ab4ff;
+      --philosophy-bg: rgba(255, 255, 255, 0.02);
+      --philosophy-border: rgba(255, 255, 255, 0.04);
+      --toggle-bg: #2a3a5a;
+      --toggle-dot: #5b9aff;
+      --icon-color: #5b9aff;
+      --btn-primary: #3b82f6;
+      --btn-primary-hover: #2563eb;
+      --btn-outline-border: rgba(255, 255, 255, 0.15);
+      --btn-outline-text: #c5d5ed;
+      --footer-border: rgba(255, 255, 255, 0.05);
+      --gradient-start: #f0f6ff;
+      --gradient-end: #7aa9ff;
+      --quote-bg: rgba(255, 255, 255, 0.02);
+      --pill-bg: rgba(59, 130, 246, 0.12);
+      --project-bg: rgba(255, 255, 255, 0.02);
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text-primary);
+    }
+
+    .container {
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--bg-container);
+      border-radius: 3rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 2.8rem 3rem 3rem;
+      border: 1px solid var(--border-container);
+      transition: background 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+      backdrop-filter: blur(2px);
+    }
+
+    .theme-toggle-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 0.8rem;
+    }
+
+    .theme-toggle {
+      background: var(--toggle-bg);
+      border: none;
+      border-radius: 60px;
+      width: 68px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      position: relative;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .theme-toggle .dot {
+      background: var(--toggle-dot);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      transition: transform 0.3s ease, background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--bg-container);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="dark"] .theme-toggle .dot {
+      transform: translateX(32px);
+    }
+
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 1.8rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-section);
+      gap: 1rem 1.5rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .name-title h1 {
+      font-size: clamp(2.6rem, 7vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(145deg, var(--gradient-start) 0%, var(--gradient-end) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem 2.8rem;
+      margin: 1.8rem 0 1.2rem;
+    }
+
+    .section {
+      margin-bottom: 2.4rem;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text-primary);
+      border-bottom: 1.5px solid var(--border-section);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.3rem;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .section-title i {
+      color: var(--icon-color);
+      font-size: clamp(1rem, 1.3vw, 1.2rem);
+      width: 1.8rem;
+      opacity: 0.9;
+    }
+
+    .summary-text {
+      margin-bottom: 0.8rem;
+      color: var(--text-secondary);
+      font-size: clamp(0.9rem, 1vw, 1rem);
+      line-height: 1.7;
+    }
+
+    .summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.7rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .skill-tag {
+      background: var(--bg-tag);
+      border: 1px solid var(--border-tag);
+      padding: 0.25rem 1.2rem;
+      border-radius: 10px;
+      font-size: clamp(0.65rem, 0.8vw, 0.75rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+
+    .skill-tag.highlight {
+      background: var(--accent-light);
+      border-color: var(--border-tag);
+      color: var(--badge-text);
+      font-weight: 600;
+    }
+
+    .pill-highlight {
+      background: var(--pill-bg);
+      border: 1px solid var(--border-tag);
+      padding: 0.1rem 0.9rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: clamp(0.6rem, 0.7vw, 0.7rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--badge-text);
+      transition: all 0.2s ease;
+    }
+
+    .exp-item {
+      background: var(--bg-card);
+      padding: 1rem 1.4rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--accent);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .exp-item:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .exp-item strong {
+      font-weight: 700;
+      display: block;
+      font-size: clamp(0.9rem, 1.1vw, 1rem);
+      color: var(--text-primary);
+    }
+
+    .exp-item .meta {
+      font-size: clamp(0.7rem, 0.8vw, 0.8rem);
+      color: var(--text-muted);
+      margin: 0.2rem 0 0.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+
+    .exp-item .meta i {
+      margin-right: 0.2rem;
+      color: var(--icon-color);
+    }
+
+    .exp-item ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.3rem 0 0;
+    }
+
+    .exp-item ul li {
+      padding: 0.1rem 0 0.1rem 1.5rem;
+      position: relative;
+      font-size: clamp(0.8rem, 0.9vw, 0.88rem);
+      color: var(--text-secondary);
+    }
+
+    .exp-item ul li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .exp-item.muted {
+      border-left-color: var(--text-muted);
+    }
+
+    .philosophy-box {
+      background: var(--philosophy-bg);
+      border-radius: 10px;
+      padding: 1.2rem 1.6rem;
+      margin: 0.6rem 0 0.2rem;
+      border: 1px solid var(--philosophy-border);
+      transition: all 0.2s ease;
+    }
+
+    .philosophy-box p {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: clamp(0.8rem, 0.9vw, 0.9rem);
+      padding: 0.2rem 0;
+      color: var(--text-secondary);
+    }
+
+    .philosophy-box i {
+      color: var(--icon-color);
+      width: 1.2rem;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .philosophy-box strong {
+      color: var(--text-primary);
+    }
+
+    .quote-box {
+      margin-top: 0.6rem;
+      background: var(--quote-bg);
+      padding: 0.5rem 1.4rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-tag);
+      transition: all 0.2s ease;
+    }
+
+    .quote-box i {
+      color: var(--icon-color);
+      margin-right: 0.4rem;
+    }
+
+    .quote-box span {
+      font-weight: 500;
+      font-size: clamp(0.75rem, 0.85vw, 0.85rem);
+      color: var(--text-secondary);
+    }
+
+    .mentor-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2.8rem;
+      background: var(--bg-soft);
+      padding: 0.8rem 2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-tag);
+      margin: 0.6rem 0 0.2rem;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .mentor-stats div {
+      font-weight: 700;
+      font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+      color: var(--text-primary);
+    }
+
+    .mentor-stats span {
+      font-weight: 400;
+      color: var(--text-muted);
+      display: block;
+      font-size: clamp(0.6rem, 0.7vw, 0.75rem);
+    }
+
+    .mentor-checks {
+      margin-top: 0.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.2rem;
+      font-size: clamp(0.65rem, 0.75vw, 0.75rem);
+      color: var(--text-muted);
+    }
+
+    .mentor-checks i {
+      color: var(--accent);
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--footer-border);
+      margin-top: 2.4rem;
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem 1.5rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .footer-text {
+      flex: 1;
+    }
+
+    .footer-text strong {
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .footer-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.5rem;
+      margin-top: 0.2rem;
+      color: var(--text-muted);
+      font-size: clamp(0.7rem, 0.8vw, 0.85rem);
+    }
+
+    .footer-meta-line i {
+      color: var(--accent);
+    }
+
+    .footer-availability {
+      margin-top: 0.5rem;
+      font-size: clamp(0.7rem, 0.75vw, 0.8rem);
+      color: var(--text-muted);
+    }
+
+    .footer-availability i {
+      color: var(--accent);
+    }
+
+    .footer-cta {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--btn-primary);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: clamp(0.75rem, 0.8vw, 0.85rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn i {
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      background: var(--btn-primary-hover);
+      transform: scale(1.02);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .footer-release {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: clamp(0.6rem, 0.65vw, 0.75rem);
+      color: var(--text-light);
+      border-top: 1px solid var(--border-section);
+      padding-top: 0.9rem;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .footer-release i {
+      color: var(--icon-color);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .container {
+        padding: 2rem 2rem 2.4rem;
+        border-radius: 2.2rem;
+      }
+
+      .grid-2 {
+        gap: 1.8rem 2rem;
+      }
+    }
+
+    @media (max-width: 800px) {
+      body {
+        padding: 1rem 0.6rem;
+      }
+
+      .container {
+        padding: 1.4rem 1.2rem 1.8rem;
+        border-radius: 1.8rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+      }
+
+      .mentor-stats {
+        padding: 0.5rem 1.2rem;
+        gap: 0.6rem 1.2rem;
+      }
+
+      .footer-note {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .footer-cta {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.5rem 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0.8rem 0.6rem 1rem;
+        border-radius: 1.2rem;
+      }
+
+      .name-title h1 {
+        font-size: 2rem;
+      }
+
+      .btn {
+        font-size: 0.7rem;
+        padding: 0.35rem 0.7rem;
+      }
+
+      .section-title {
+        font-size: 0.9rem;
+      }
+
+      .theme-toggle {
+        width: 56px;
+        height: 30px;
+      }
+
+      .theme-toggle .dot {
+        width: 24px;
+        height: 24px;
+        font-size: 0.6rem;
+      }
+
+      [data-theme="dark"] .theme-toggle .dot {
+        transform: translateX(24px);
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0.2in;
+      }
+
+      .container {
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+        border: none;
+        background: white;
+      }
+
+      .btn,
+      .theme-toggle-wrap {
+        display: none;
+      }
+
+      .profile-header {
+        border-bottom-color: #ccc;
+      }
+
+      .section-title {
+        border-bottom-color: #ddd;
+      }
+
+      .exp-item,
+      .philosophy-box,
+      .mentor-stats {
+        background: #f5f7fa;
+        border-color: #ddd;
+      }
+    }
+
+
+    .mentor-stats-bottom {
+      margin-top: 8rem;
+    }
+
+    @media (max-width: 850px) {
+      .mentor-stats-bottom {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="theme-toggle-wrap">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="dot" id="themeDot"><i class="fas fa-sun" id="themeIcon"></i></span>
+      </button>
+    </div>
+
+    <div class="profile-header">
+      <div class="name-title">
+        <h1>Ashok M</h1>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- LEFT COLUMN -->
+      <div>
+        <div class="section">
+          <div class="section-title"><i class="fas fa-user-tie"></i> Executive Summary</div>
+          <p class="summary-text">
+            Automation Engineer with 3+ years of hands-on experience in test automation and framework development.
+            <br>Founder and developer of <b>Ai-Kalvisalai</b>, a self-built educational and productivity platform
+            featuring multiple web applications developed using React, TypeScript, Node.js, and modern frontend
+            technologies.
+          </p>
+          <div class="summary-pills">
+            <span class="pill-highlight"><i class="fas fa-user-graduate"></i> 3+ yrs Test Automation Mentor</span>
+            <span class="pill-highlight"><i class="fas fa-robot"></i> UI/API/DB Automation</span>
+            <span class="pill-highlight"><i class="fas fa-code"></i> Full-Stack Developer</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title"><i class="fas fa-robot"></i> Automation Expertise</div>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">Selenium</span>
+            <span class="skill-tag highlight">Cucumber</span>
+            <span class="skill-tag highlight">TestNG</span>
+            <span class="skill-tag highlight">Cypress</span>
+            <span class="skill-tag highlight">Robot</span>
+            <span class="skill-tag highlight">REST Assured</span>
+            <span class="skill-tag highlight">Karate</span>
+            <span class="skill-tag highlight">Mocha</span>
+            <span class="skill-tag highlight">Refit</span>
+            <span class="skill-tag highlight">Playwright</span>
+          </div>
+          <br>
+          <div class="skill-tags">
+            <span class="skill-tag">Assertions</span>
+            <span class="skill-tag">Page Object Model</span>
+            <span class="skill-tag">Data-Driven Testing</span>
+            <span class="skill-tag">Parallel Execution</span>
+            <span class="skill-tag">Test Reporting</span>
+            <span class="skill-tag">Reusable Methods</span>
+            <span class="skill-tag">Code Optimization</span>
+          </div>
+        </div>
+
+        <div class="section mentor-stats-bottom ">
+          <div class="section-title"><i class="fas fa-cogs"></i> Core Skills</div>
+          <div class="skill-tags">
+            <span class="pill-highlight">Java</span>
+            <span class="pill-highlight">JavaScript</span>
+            <span class="pill-highlight">TypeScript</span>
+            <span class="pill-highlight">Python</span>
+            <span class="pill-highlight">C#</span>
+          </div>
+          <br>
+          <div class="skill-tags">
+            <span class="pill-highlight">HTML</span>
+            <span class="pill-highlight">CSS</span>
+            <span class="pill-highlight">Bootstrap</span>
+            <span class="pill-highlight">Tailwind CSS</span>
+            <span class="skill-tag">Figma</span>
+          </div>
+          <div class="skill-tags">
+            <span class="pill-highlight">React</span>
+            <span class="pill-highlight">Node.js</span>
+            <span class="pill-highlight">Express.js</span>
+            <span class="pill-highlight">Vite</span>
+          </div>
+          <br>
+          <br>
+          <div class="skill-tags">
+            <span class="pill-highlight">MySQL</span>
+            <span class="pill-highlight">PostgreSQL</span>
+            <span class="pill-highlight">MongoDB</span>
+          </div>
+          <br>
+          <br>
+          <div class="skill-tags">
+            <span class="skill-tag">Postman</span>
+            <span class="skill-tag">Swagger</span>
+            <span class="skill-tag">JMeter</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">GitLab</span>
+            <span class="skill-tag">Azure DevOps</span>
+          </div>
+          <br>
+          <br>
+          <div class="skill-tags">
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Visual Studio</span>
+            <span class="skill-tag">Eclipse</span>
+            <span class="skill-tag">IntelliJ IDEA</span>
+          </div>
+          <div class="skill-tags">
+            <span class="pill-highlight">Responsive Design</span>
+            <span class="pill-highlight">Bundle Analysis</span>
+            <span class="pill-highlight">Performance Optimization</span>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <div class="section">
+          <div class="section-title"><i class="fas fa-briefcase"></i> Experience</div>
+          <div class="exp-item">
+            <strong>Independent Automation Engineer & Mentor</strong>
+            <div class="meta"><span><i class="far fa-calendar-alt"></i> 2023 - May - Present</span><span><i
+                  class="fas fa-map-pin"></i> Chennai</span></div>
+            <ul>
+              <li>Provided real-time job support for live automation projects</li>
+              <li>Handled UI, API, and database debugging along with framework design</li>
+              <li>Mentored 30+ professionals in test automation practices</li>
+            </ul>
+          </div>
+          <div class="exp-item muted">
+            <strong>Full-Stack Developer | Founder – Aikalvisalai</strong>
+            <div class="meta"><span><i class="far fa-calendar-alt"></i> 2025 - November - Present</span><span><i
+                  class="fas fa-code"></i> React · TypeScript · Node.js</span>
+
+              <span style="display:inline-flex; align-items:center; gap:8px;">
+                <span id="siteText"> <i class="fas fa-globe"></i>
+                  <a href="https://aikalvisalai.in/" style="text-decoration:none; color:inherit;">
+
+                    https://aikalvisalai.in</a></span>
+                <i id="siteIcon" class="fas fa-clone" onclick="copyAndTick('siteText','siteIcon')"
+                  style="cursor:pointer;"></i>
+              </span>
+            </div>
+            <ul>
+              <li>Built Ai-Kalvisalai platform</li>
+              <li>Multi‑Module educational platform with 10+ Demo apps (Booking, AI ChatBot, E‑commerce, Banking, etc.)
+              </li>
+              <li>Tamil to English Learn Grammar, Grammar 10,000+ Words, Agile board, AES Utilities</li>
+              <li>Responsive design, performance optimization</li>
+            </ul>
+          </div>
+          <div class="exp-item muted">
+            <strong>MBA (Finance)</strong>
+            <div class="meta">
+              <span><i class="fas fa-university"></i> Sri Venkateswara College of Computer Applications and Management,
+                Coimbatore</span>
+              <span>2016–2018</span>
+              <span>CGPA: 6.67</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section  ">
+          <div class="section-title"><i class="fas fa-handshake"></i> Services</div>
+          <div class="skill-tags">
+            <span class="skill-tag highlight"><i class="fas fa-headset"></i> Job support</span>
+            <span class="skill-tag highlight"><i class="fas fa-chalkboard"></i> Mentoring</span>
+            <span class="skill-tag highlight"><i class="fas fa-laptop-code"></i> Web dev (part‑time)</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title"><i class="fas fa-chalkboard-teacher"></i> Mentoring & Impact</div>
+          <div class="mentor-stats">
+            <div>30+ <span>learners mentored</span></div>
+            <div>500+ <span>UI, API & DB automation issues resolved</span></div>
+            <div>Multi-framework <span>support experience</span></div>
+          </div>
+          <div class="mentor-checks">
+            <span><i class="fas fa-check"></i> Java · JS · TS · Python · C#</span>
+            <span><i class="fas fa-check"></i> TestNG · Cucumber · Cypress · Playwright</span>
+            <span><i class="fas fa-check"></i> UI + API + DB testing</span>
+          </div>
+        </div>
+
+
+        <div class="section">
+          <div class="section-title"><i class="fas fa-lightbulb"></i> Philosophy</div>
+          <div class="philosophy-box">
+            <p><i class="fas fa-gem"></i> <strong>Foundation first</strong> – strong manual testing before automation
+              frameworks.</p>
+            <p><i class="fas fa-gem"></i> <strong>Multi-framework mindset</strong> – concepts over specific tools.</p>
+          </div>
+          <div class="quote-box">
+            <i class="fas fa-quote-left"></i>
+            <span>Automation • Development • Mentoring — Delivering results that matter. No theory without context —
+              just solid solutions.</span>
+            <i class="fas fa-quote-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-note">
+      <div class="footer-text">
+        <strong>Let's build something great</strong>
+        <div class="footer-meta-line" style="display:inline-flex; align-items:center; gap:24px;">
+          <span style="display:inline-flex; align-items:center; gap:8px;">
+
+            <span id="emailText"> <i class="fas fa-envelope"></i> ashok04ashok@gmail.com</span>
+            <i id="emailIcon" class="fas fa-clone" onclick="copyAndTick('emailText','emailIcon')"
+              style="cursor:pointer;"></i>
+          </span>
+
+          <span style="display:inline-flex; align-items:center; gap:8px;">
+
+            <span id="phoneText"> <i class="fab fa-whatsapp"></i> +91 9444813742</span>
+            <i id="phoneIcon" class="fas fa-clone" onclick="copyAndTick('phoneText','phoneIcon')"
+              style="cursor:pointer;"></i>
+          </span>
+          <span><i class="fas fa-map-pin"></i> Chennai, IN</span>
+        </div>
+        <div class="footer-availability"><i class="fas fa-clock"></i>  Available for automation testing, development & project support</div>
+      </div>
+      <div class="footer-cta">
+        <a href="https://aikalvisalai.in/" target="_blank" class="btn"><i class="fas fa-graduation-cap"></i> Explore
+          Aikalvisalai</a>
+        <a href="https://wa.me/919444813742" target="_blank" class="btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="footer-release"><i class="fas fa-rocket"></i> Release v1.0</div>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('themeToggle');
+      const icon = document.getElementById('themeIcon');
+      const html = document.documentElement;
+      let currentTheme = localStorage.getItem('theme') || 'light';
+      html.setAttribute('data-theme', currentTheme);
+      updateToggle(currentTheme);
+
+      toggle.addEventListener('click', function () {
+        const current = html.getAttribute('data-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateToggle(next);
+      });
+
+      function updateToggle(theme) {
+        icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+      }
+    })();
+
+    function copyAndTick(textId, iconId) {
+      const text = document.getElementById(textId).innerText;
+      const icon = document.getElementById(iconId);
+
+      navigator.clipboard.writeText(text);
+
+      // change to tick
+      icon.classList.remove("fa-clone");
+      icon.classList.add("fa-check");
+
+      // back after 3 sec
+      setTimeout(() => {
+        icon.classList.remove("fa-check");
+        icon.classList.add("fa-clone");
+      }, 3000);
+    }
+  </script>
+</body>
+
+</html>
